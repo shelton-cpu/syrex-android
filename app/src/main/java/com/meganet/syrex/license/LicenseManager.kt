@@ -120,7 +120,7 @@ class LicenseManager(
             addProperty("device_id", settings.deviceId)
         }
 
-        Log.i(TAG, "A validar código: $codigoLimpo (device=${settings.deviceId})")
+        Log.i(TAG, "A validar código de licença")
 
         return try {
             val resp = withContext(Dispatchers.IO) {

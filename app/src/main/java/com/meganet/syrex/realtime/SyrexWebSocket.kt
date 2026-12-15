@@ -189,7 +189,7 @@ class SyrexWebSocket(
 
         setEstado(Estado.A_LIGAR)
         val url = buildWsUrl(botUrl, deviceId)
-        Log.i(TAG, "A ligar → $url")
+        Log.i(TAG, "A iniciar ligação WebSocket (identificadores omitidos)")
 
         val ok = client ?: OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)

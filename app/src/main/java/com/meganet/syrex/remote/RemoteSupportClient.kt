@@ -103,7 +103,8 @@ class RemoteSupportClient(
         val address = wsBase.substringBefore('?')
         val socketUrl = if (address.endsWith("/$PATH")) address else "$origin/$PATH"
         val url = "$socketUrl?token=${java.net.URLEncoder.encode(token, "UTF-8")}&tenantId=${java.net.URLEncoder.encode(tenantId, "UTF-8")}&deviceId=${java.net.URLEncoder.encode(deviceId, "UTF-8")}&device_id=${java.net.URLEncoder.encode(deviceId, "UTF-8")}&role=syrex"
-        Log.i(TAG, "connect -> $url")
+        // Não registar URL, query, identificador de dispositivo nem credenciais.
+        Log.i(TAG, "A iniciar ligação de suporte remoto (detalhes omitidos)")
 
         val ok = client ?: OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)

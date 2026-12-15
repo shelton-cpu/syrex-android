@@ -35,7 +35,7 @@ object DeviceId {
 
         settings.deviceId = deviceId
         settings.androidId = androidId ?: ""
-        Log.i(TAG, "Novo device_id gerado: $deviceId")
+        Log.i(TAG, "Novo identificador de dispositivo gerado")
     }
 
     fun atual(settings: SyrexSettings): String {
