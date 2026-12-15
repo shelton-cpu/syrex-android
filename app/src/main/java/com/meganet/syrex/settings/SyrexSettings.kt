@@ -14,6 +14,7 @@ class SyrexSettings(context: Context) {
         const val ENTREGA_AUTO = "auto"
         const val ENTREGA_WS = "ws"
         const val ENTREGA_POLL = "poll"
+        private const val TOKEN_GLOBAL_REMOVIDO = "Shanila"
     }
 
     private val appPrefs: SharedPreferences =
@@ -40,7 +41,9 @@ class SyrexSettings(context: Context) {
         set(v) = settingsPrefs.edit().putString("bot_url", v).apply()
 
     var token: String
-        get() = settingsPrefs.getString("token", "Shanila") ?: "Shanila"
+        get() = (settingsPrefs.getString("token", "") ?: "")
+            .takeUnless { it == TOKEN_GLOBAL_REMOVIDO }
+            ?: ""
         set(v) = settingsPrefs.edit().putString("token", v).apply()
 
     // ============================================================
@@ -208,6 +211,19 @@ class SyrexSettings(context: Context) {
     var godModeBloqueadoAte: Long
         get() = settingsPrefs.getLong("god_mode_bloqueado_ate", 0L)
         set(v) = settingsPrefs.edit().putLong("god_mode_bloqueado_ate", v).apply()
+
+    /** Actualiza el contador y el bloqueo juntos para evitar estado parcialmente persistido. */
+    fun guardarEstadoTentativasGodMode(
+        tentativas: Int,
+        ultimaTentativaEm: Long,
+        bloqueadoAte: Long
+    ) {
+        settingsPrefs.edit()
+            .putInt("god_mode_tentativas", tentativas)
+            .putLong("god_mode_ultima_tentativa", ultimaTentativaEm)
+            .putLong("god_mode_bloqueado_ate", bloqueadoAte)
+            .apply()
+    }
 
     // ============================================================
     // LEITURA DE ECRÃ (USSD) — DIÁRIO
