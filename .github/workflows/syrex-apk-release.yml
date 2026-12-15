@@ -2,7 +2,7 @@ name: Gerar APK release
 
 on:
   push:
-    branches: [main]
+    branches: [main, arena/2bb9b9b1-syrex-android]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   apk:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/2bb9b9b1-syrex-android'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -24,6 +24,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Executar testes unitarios
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
 
       - name: Preparar assinatura temporaria
         env:
